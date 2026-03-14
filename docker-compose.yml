@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  webhook:
+    build: .
+    container_name: whatsapp-webhook
+    restart: always
+    ports:
+      - "3000:80"
+    environment:
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+    volumes:
+      - ./data:/var/www/html/data
+    networks:
+      - webhook-net
+
+networks:
+  webhook-net:
+    driver: bridge

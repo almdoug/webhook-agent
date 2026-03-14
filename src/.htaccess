@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Bloquear acesso direto ao diretorio data
+RewriteRule ^data/ - [F,L]
+
+# Roteamento
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
